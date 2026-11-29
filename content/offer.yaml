@@ -8,7 +8,7 @@ meta:
   published: true    # true since the launch (18 Nov 2026): indexable, no TODO or draft marks allowed; false hides the page from search engines and shows the marks
   site_url: "https://program.juliakrylova.com"   # the site's address: canonical, og:url and the link card in <head>
   title: "Own Your Mosaic of Life: January 2027 Founding Cohort | Julia Krylova"
-  description: "An eight-week online mentoring program to help you make clear choices, build a practical system around your next ambition, and start taking action, without sacrificing the life you've already built. January 2027 Founding Cohort, online, maximum 8 participants."
+  description: "A ten-week online mentoring program to help you make clear choices, build a practical system around your next ambition, and start taking action, without sacrificing the life you've already built. January 2027 Founding Cohort, online, maximum 8 participants."
 
 links:
   main_site: https://www.juliakrylova.com
@@ -31,7 +31,7 @@ hero:
     - "You've built a career or business and achieved a lot."
     - "You're ready for bigger."
     - "What's missing is a clear roadmap of how to get there."
-  supporting: "An eight-week online mentoring program to help you make clear choices, build a practical system around your next ambition, and start taking action, without sacrificing the life you've already built."
+  supporting: "A ten-week online mentoring program to help you make clear choices, build a practical system around your next ambition, and start taking action, without sacrificing the life you've already built."
   facts: ["January 2027 Founding Cohort", "Online", "Maximum 8 participants"]
   photo: julia-krylova-on-stage.jpg
   photo_alt: "Julia Krylova speaking into a microphone with one arm raised, in a white jacket"
@@ -54,45 +54,46 @@ shift:
   from_label: "From"
   to_label: "to"
   now_label: "Now"               # the picture beside the rows (17 Nov): the tiles scattered now ...
-  after_label: "After 8 weeks"   # ... and the same tiles as one mosaic after eight weeks
+  after_label: "After 10 weeks"   # ... and the same tiles as one mosaic after ten weeks
   items:
     - { from: "feeling pulled in too many directions", to: "knowing what deserves your focus" }
     - { from: "wondering what your next step should be", to: "having a strategy that fits your circumstances" }
     - { from: "being valued for what you deliver", to: "communicating the wider value you bring" }
     - { from: "holding an ambition alongside an overloaded life", to: "having a practical roadmap that takes both into account" }
 
-promise:   # slide 8
-  label: "The outcome"
+promise:   # Julia's slide of 28 Nov (points 1, 3 and 4 reworded, the outcome label over the list)
   heading: "What you walk away with"
   inputs_label: "Takes into account"
-  inputs: ["Career or business", "Priorities", "Energy", "Personal life"]
-  list_heading: "Your next chapter roadmap"
+  inputs: ["Career & business", "Priorities", "Energy", "Personal life"]
+  label: "The outcome"
   outcomes:
-    - { lead: "A decision.", text: "You know which ambition comes first, and you're at peace with what can wait." }
+    - { lead: "A clear direction.", text: "You see what's possible for your next professional chapter, decide which ambition comes first, and know what can wait." }
     - { lead: "A roadmap.", text: "Your next 90 days on one page, with the first three steps already in your calendar." }
-    - { lead: "Space in your week and in your head.", text: "Protected time for your ambition, and the energy to actually use it." }
-    - { lead: "A stronger presence.", text: "You step into the rooms, conversations and opportunities you've been holding back from, and you're seen for the impact you make." }
+    - { lead: "Space in your week and in your head.", text: "Protected time for your ambition, clear priorities, and a pace you can sustain." }
+    - { lead: "A stronger presence.", text: "You communicate your value with greater confidence and show up more deliberately in the conversations and opportunities that matter." }
   together:
     lead: "And you won't do it alone."
     text: "A circle of ambitious women, my guidance, and a check-in one month later to ask the only question that matters: did you act on it?"
 
-process:   # slide 4
+process:   # Julia's slide of 28 Nov: two integration breaks, ten weeks, four points per level
   heading: "The Mosaic of Life Method™"
-  intro: "We begin with the Mosaic of Life diagnostic, a helicopter view of where you are today: what's working well, where you feel stretched, and what may be holding you back. Then, over eight weeks, we work through three levels."
+  intro: "We begin with the Mosaic of Life diagnostic, a helicopter view of where you are today: what's working well, where you feel stretched, and what may be holding you back. Then, over ten weeks, we work through three levels."
   start_label: "Mosaic of Life diagnostic"
   start_weeks: "Week 1"
   finish_label: "Your Next Chapter Roadmap"
-  finish_weeks: "Week 8"
+  finish_weeks: "Week 10"
+  break_label: "Integration break"
+  breaks: ["Week 4", "Week 7"]   # the two breaks, one after the first level and one after the second
   levels:
     - name: "Life Foundation"
       weeks: "Weeks 2-3"
-      text: "Make room for your ambition: free up the time, energy and support your next step needs, including your relationships and life outside work."
-    - name: "Professional Strategy"
-      weeks: "Weeks 4-5"
-      text: "Clarify your career or business goals, explore opportunities and identify the steps that move you closer to your ambition."
+      items: ["Time & priorities", "Energy management", "Supportive habits", "Self-trust & connection"]
+    - name: "Professional Fulfillment"
+      weeks: "Weeks 5-6"
+      items: ["Goals", "Opportunities", "Priorities", "Next steps"]
     - name: "Visibility & Influence"
-      weeks: "Weeks 6-7"
-      text: "Communicate your value, strengthen your presence and influence, and build the confidence to be more visible in your field."
+      weeks: "Weeks 8-9"
+      items: ["Value", "Presence", "Influence", "Confidence"]
 
 package:   # slide 7
   heading: "What's included, in every tier"
@@ -103,41 +104,32 @@ package:   # slide 7
     - { title: "Online tools library", text: "Plus one month after" }
     - { title: "Active group chat", text: "During the program" }
     - { title: "Session recordings", text: "Plus one month after" }
-  after_label: "After week 8"
+  after_label: "After week 10"
   after_text: "**A group calibration session** one month after the program, to check progress and adjust your roadmap. And you're invited to the **Mosaic of Life alumni club**: an active community of women on the same path."
 
-pricing:   # Julia's price slide of 18 Nov: one price per tier, excl. VAT, no spots, "Most recommended" on Plus
+pricing:   # Julia's prices of 18 Nov; since 29 Nov what is in stands in a table under the three plans (Stas's idea), the rows wait for Julia's judgment
   heading: "Choose Your Experience"
   subheading: "Founding cohort, January 2027"
   total_spots: "8 spots in total"
   invoice_note: "Invoices available for employer or L&D budgets, plus a short letter for your manager."
   vat_label: "(excl. VAT)"
   tiers:
-    - name: "Core"
-      price: "€800"
-      spots: ""
-      badge: ""
-      intro: "Complete group program, including:"
-      items:
-        - "The diagnostic"
-        - "Weekly sessions"
-        - "Tools library"
-        - "Community"
-        - 'Post course "check-in" group session'
-    - name: "Plus"
-      price: "€1,100"
-      spots: ""
-      badge: "Most recommended"
-      intro: "Complete group program (Core), plus:"
-      items:
-        - "1 x individual mentoring session"
-    - name: "Premium"
-      price: "€1,900"
-      spots: ""
-      badge: ""
-      intro: "Complete group program (Core), plus:"
-      items:
-        - "4x individual mentoring sessions"
+    - { name: "Core", price: "€800", badge: "" }
+    - { name: "Plus", price: "€1,100", badge: "Most recommended" }
+    - { name: "Premium", price: "€1,900", badge: "" }
+  included_label: "Included"           # read out by screen readers for a check mark (not visible)
+  not_included_label: "Not included"   # the same for a dash
+  features:   # one row each: true = a check mark, false = a dash, a text = that text in the cell
+    - { name: "Mosaic of Life diagnostic", core: true, plus: true, premium: true }
+    - { name: "8 live group sessions, 90 minutes each", core: true, plus: true, premium: true }
+    - { name: "Masterminds: Q&A and discussion", core: true, plus: true, premium: true }
+    - { name: "Online tools library, plus one month after", core: true, plus: true, premium: true }
+    - { name: "Active group chat during the program", core: true, plus: true, premium: true }
+    - { name: "Session recordings, plus one month after", core: true, plus: true, premium: true }
+    - { name: 'Post course "check-in" group session', core: true, plus: true, premium: true }
+    - { name: "Mosaic of Life alumni club", core: true, plus: true, premium: true }
+    - { name: "1:1 mentoring session with Julia during the program (90 min)", core: false, plus: "1 session", premium: "2 sessions" }
+    - { name: "1:1 sessions after the program, to implement your roadmap", core: false, plus: false, premium: "2 sessions" }
 
 proof:   # the text of Julia's document (16 Nov)
   heading: "Meet Your Mentor"
@@ -201,7 +193,7 @@ quotes:   # five quotes from Julia's clients (16 Nov); "at" names the block each
 logistics:
   heading: "Practical details"
   cards:
-    - { value: "8 weeks", label: "One 90-minute online session per week" }
+    - { value: "10 weeks", label: "One 90-minute online session per week" }
     - { value: "Weekday evenings", label: "Exact day and time to be confirmed" }
     - { value: "Max 8 women", label: "A small, focused group" }
   timeline:   # four steps after Julia's document (16 Nov): the payment step carries no date
@@ -224,7 +216,7 @@ faq:   # slide 10, in the order of its two columns (left column first)
       a: "Yes. You receive an invoice you can submit to your employer or L&D budget."
     - q: "Is this coaching or therapy?"
       a: "Neither. It's mentoring: practical tools, a clear structure, and guidance from someone who has done it herself."
-    - q: "What happens after week 8?"
+    - q: "What happens after week 10?"
       a: "You leave with your Next Chapter Roadmap. One month later, we meet again as a group to check progress. And you're invited to the Mosaic of Life alumni club."
 
 closing:   # the last screen as on Julia's screenshot of 17 Nov: two large lines, a smaller one, the gold italic line

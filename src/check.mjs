@@ -43,6 +43,7 @@ export async function listPhotos(dir = PHOTOS_DIR) {
 //   'file'          a file name
 //   'list'          a list of non-empty texts, at least one
 //   'list:N'        exactly N non-empty texts
+//   'cell'          true, false or a non-empty text (a cell of the plans table)
 //   [shape]         a list of groups with the given fields, at least one
 //   [shape, N]      exactly N such groups
 const SHAPE = {
@@ -63,11 +64,10 @@ const SHAPE = {
   who: { label: 'string', heading: 'string', items: [{ title: 'string', text: 'string' }, 4] },
   shift: { heading: 'string', from_label: 'string', to_label: 'string', items: [{ from: 'string', to: 'string' }, 4], now_label: 'string', after_label: 'string' },
   promise: {
-    label: 'string',
     heading: 'string',
     inputs_label: 'string',
     inputs: 'list:4',
-    list_heading: 'string',
+    label: 'string',
     outcomes: [{ lead: 'string', text: 'string' }, 4],
     together: { lead: 'string', text: 'string' },
   },
@@ -78,7 +78,9 @@ const SHAPE = {
     start_weeks: 'string',
     finish_label: 'string',
     finish_weeks: 'string',
-    levels: [{ name: 'string', weeks: 'string', text: 'string' }, 3],
+    break_label: 'string',
+    breaks: 'list:2',
+    levels: [{ name: 'string', weeks: 'string', items: 'list:4' }, 3],
   },
   package: { heading: 'string', items: [{ title: 'string', text: 'string' }, 6], after_label: 'string', after_text: 'string' },
   pricing: {
@@ -87,7 +89,10 @@ const SHAPE = {
     total_spots: 'string',
     invoice_note: 'string',
     vat_label: 'string',
-    tiers: [{ name: 'string', price: 'string', spots: 'text', badge: 'text', intro: 'string', items: 'list' }, 3],
+    tiers: [{ name: 'string', price: 'string', badge: 'text' }, 3],
+    included_label: 'string',
+    not_included_label: 'string',
+    features: [{ name: 'string', core: 'cell', plus: 'cell', premium: 'cell' }],
   },
   proof: {
     heading: 'string',
@@ -112,11 +117,10 @@ const SHAPE = {
 };
 
 // The only values that may be empty: the final address until the subdomain is chosen, the photo
-// descriptions, the spots line and the badge of a tier (since 18 Nov no tier has spots and only
-// Plus carries "Most recommended") and the date of a timeline step (the payment carries none,
-// Julia's call of 16 Nov).
+// descriptions, the badge of a plan (only Plus carries "Most recommended") and the date of a
+// timeline step (the payment carries none, Julia's call of 16 Nov).
 const EMPTY_ALLOWED = new Set(['meta.site_url', 'hero.photo_alt', 'proof.photo_alt']);
-const EMPTY_ALLOWED_PATTERNS = [/^pricing\.tiers\[\d+\]\.(spots|badge)$/, /^logistics\.timeline\[\d+\]\.when$/];
+const EMPTY_ALLOWED_PATTERNS = [/^pricing\.tiers\[\d+\]\.badge$/, /^logistics\.timeline\[\d+\]\.when$/];
 const emptyAllowed = (at) => EMPTY_ALLOWED.has(at) || EMPTY_ALLOWED_PATTERNS.some((pattern) => pattern.test(at));
 // Fields that name a photo in content/photos.
 const PHOTO_FIELDS = ['hero.photo', 'proof.photo', 'proof.mentoring_photo', 'proof.group_photo'];
@@ -222,6 +226,9 @@ function checkKind(value, kind, at, fail) {
       break;
     case 'list':
       checkTextList(value, count ? Number(count) : null, at, fail);
+      break;
+    case 'cell':
+      if (!(typeof value === 'boolean' || isFilled(value))) fail(at, 'must be true, false or a non-empty text');
       break;
     default:
       fail(at, `unknown check "${kind}"`);

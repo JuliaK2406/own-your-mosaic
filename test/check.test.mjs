@@ -46,15 +46,17 @@ test('a draft marker that does not resolve to a value is a problem, not silently
   assert.ok(problems[0].includes('hero.nothing'));
 });
 
-test('exact counts: 3 hero lines, 4 who, 4 shift, 4 inputs, 4 outcomes, 3 levels, 6 package items, 3 tiers with at least one item, 3 approach items, 3 cards, 4 steps, 6 questions, 3 facts', () => {
+test('exact counts: 3 hero lines, 4 who, 4 shift, 4 inputs, 4 outcomes, 3 levels of 4 points, 2 breaks, 6 package items, 3 plans, at least one plan row, 3 approach items, 3 cards, 4 steps, 6 questions, 3 facts', () => {
   const cases = [
     ['hero.lines', (c) => c.hero.lines.pop()],
-    ['pricing.tiers[1].items', (c) => { c.pricing.tiers[1].items = []; }],
     ['who.items', (c) => c.who.items.pop()],
     ['shift.items', (c) => c.shift.items.pop()],
     ['promise.inputs', (c) => c.promise.inputs.push('Extra')],
     ['promise.outcomes', (c) => c.promise.outcomes.pop()],
     ['process.levels', (c) => c.process.levels.pop()],
+    ['process.levels[1].items', (c) => c.process.levels[1].items.pop()],
+    ['process.breaks', (c) => c.process.breaks.push('Week 9')],
+    ['pricing.features', (c) => { c.pricing.features = []; }],
     ['package.items', (c) => c.package.items.push({ title: 'Extra', text: 'x' })],
     ['pricing.tiers', (c) => c.pricing.tiers.pop()],
     ['approach.items', (c) => c.approach.items.pop()],
@@ -71,7 +73,7 @@ test('exact counts: 3 hero lines, 4 who, 4 shift, 4 inputs, 4 outcomes, 3 levels
   }
 });
 
-test('an empty text is reported with its path; site_url, photo_alt, a tier\'s spots and a step\'s date may be empty; a missing field or block is reported', () => {
+test('an empty text is reported with its path; site_url, photo_alt, a plan\'s badge and a step\'s date may be empty; a missing field or block is reported', () => {
   const c = copy();
   c.who.items[1].text = '   ';
   assert.ok(hasError(errorsOf(c), 'who.items[1].text'));
@@ -82,11 +84,9 @@ test('an empty text is reported with its path; site_url, photo_alt, a tier\'s sp
   e.meta.site_url = '';
   e.hero.photo_alt = '';
   e.proof.photo_alt = '';
-  e.pricing.tiers[1].spots = '';
   e.pricing.tiers[1].badge = '';
   e.logistics.timeline[2].when = '';
   assert.deepEqual(errorsOf(e), []);
-  assert.deepEqual(content.pricing.tiers.map((t) => t.spots), ['', '', ''], 'no tier has a spots line since 18 Nov');
   assert.deepEqual(content.pricing.tiers.map((t) => t.badge), ['', 'Most recommended', ''], 'the badge on Plus only');
   const m = copy();
   delete m.who.label;
@@ -102,6 +102,15 @@ test('an empty text is reported with its path; site_url, photo_alt, a tier\'s sp
   const h = copy();
   delete h.process.levels[1].weeks;
   assert.ok(hasError(errorsOf(h), 'process.levels[1].weeks'));
+  const h2 = copy();
+  h2.pricing.features[0].plus = '';
+  assert.ok(hasError(errorsOf(h2), 'pricing.features[0].plus'), 'a cell is true, false or a text');
+  const h3 = copy();
+  h3.pricing.features[0].plus = 'included';
+  assert.deepEqual(errorsOf(h3), [], 'a text is a cell');
+  const h4 = copy();
+  h4.pricing.features[8].core = false;
+  assert.deepEqual(errorsOf(h4), [], 'false is a cell');
   const i = copy();
   i.hero.lines[1] = '';
   assert.ok(hasError(errorsOf(i), 'hero.lines[1]'));

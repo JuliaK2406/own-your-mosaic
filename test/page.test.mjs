@@ -39,6 +39,8 @@ test('every text from the yaml is on the page word for word (Julia\'s document a
   assert.ok(!/\bpilot\b/i.test(html.replace(/utm_campaign=pilot-2027/g, '')), 'January 2027 Founding Cohort everywhere instead of pilot; only the tracking key keeps its first value');
   assert.ok(html.includes('January 2027 Founding Cohort'));
   assert.ok(!/[\u2013\u2014]/.test(html), 'no long dash on the page');
+  assert.ok(!/eight-week|8 weeks|week 8\b|After 8/.test(html), 'ten weeks since Julia\'s note of 28 Nov; "8 live" sessions and "8 spots" stay');
+  assert.ok(html.includes('A ten-week online mentoring program') && html.includes('After 10 weeks') && html.includes('After week 10') && html.includes('What happens after week 10?') && html.includes('>10 weeks<'));
 });
 
 test('headings: one h1 first, a h2 per block (eleven), h3 inside the cards and points, no level skipped; the blocks in the order of the page', () => {
@@ -46,7 +48,7 @@ test('headings: one h1 first, a h2 per block (eleven), h3 inside the cards and p
   assert.equal(levels[0], 1);
   assert.equal(levels.filter((level) => level === 1).length, 1);
   assert.equal(levels.filter((level) => level === 2).length, 11, 'who, shift, promise, process, package, pricing, proof, approach, logistics, faq, closing');
-  assert.equal(levels.filter((level) => level === 3).length, 4 + 1 + 3 + 6 + 3 + 3 + 4 + 6, 'who titles, the roadmap list, levels, included tiles, tiers, approach cards, timeline steps, questions');
+  assert.equal(levels.filter((level) => level === 3).length, 4 + 3 + 6 + 3 + 3 + 4 + 6, 'who titles, levels, included tiles, plans, approach cards, timeline steps, questions');
   levels.reduce((previous, level) => {
     assert.ok(level <= previous + 1, `h${level} right after h${previous}`);
     return level;
@@ -256,14 +258,17 @@ test('the bridge: between The shift and the Roadmap a light band with nothing bu
   assert.ok(!without.includes('class="section section--deep bridge"'));
 });
 
-test('Roadmap (slide 8): an aubergine band; left the label, the heading, the inputs label and four filled tiles; right the list title, four numbered points with their leads and the line about the circle with a star; no diagram, no quote', () => {
+test('Roadmap (slide 8 with the changes of 28 Nov): an aubergine band; left the heading, the inputs label and four filled tiles; right the label "The outcome" over four numbered points with their leads and the line about the circle with a star; no diagram, no quote', () => {
   const promise = section('promise');
   const p = content.promise;
-  assert.ok(promise.includes(`<p class="promise__label caps">${esc(p.label)}</p>\n      <h2 id="promise-title">${esc(p.heading)}</h2>\n      <p class="promise__label promise__label--inputs caps">${esc(p.inputs_label)}</p>`));
+  assert.ok(promise.includes(`<h2 id="promise-title">${esc(p.heading)}</h2>\n      <p class="promise__label promise__label--inputs caps">${esc(p.inputs_label)}</p>`));
+  assert.ok(promise.includes(`<div class="roadmap">\n      <p class="roadmap__label caps">${esc(p.label)}</p>\n      <ol class="roadmap__list">`), 'the outcome label stands over the list');
+  assert.ok(!('list_heading' in p) && !promise.includes('roadmap__title'), 'no list title since 28 Nov');
+  assert.equal(p.inputs[0], 'Career & business');
+  assert.deepEqual(p.outcomes.map((o) => o.lead), ['A clear direction.', 'A roadmap.', 'Space in your week and in your head.', 'A stronger presence.']);
   const tiles = promise.match(/<li class="inputs__tile inputs__tile--(\d)">([^<]*)<\/li>/g) || [];
   assert.equal(tiles.length, 4);
   p.inputs.forEach((text, i) => assert.ok(tiles[i].includes(`inputs__tile--${i + 1}">${esc(text)}</li>`)));
-  assert.ok(promise.includes(`<h3 class="roadmap__title">${esc(p.list_heading)}</h3>`));
   const items = promise.match(/<li class="roadmap__item">[^]*?<\/li>/g) || [];
   assert.equal(items.length, 4);
   p.outcomes.forEach((item, i) => assert.ok(items[i].includes(`<span class="roadmap__number" aria-hidden="true">${i + 1}</span><p><strong>${esc(item.lead)}</strong> ${esc(item.text)}</p>`)));
@@ -274,18 +279,24 @@ test('Roadmap (slide 8): an aubergine band; left the label, the heading, the inp
   assert.equal(count(html, /band--aubergine/g), 1, 'the Roadmap is the aubergine band');
 });
 
-test('the Method (slide 4): one intro paragraph as a lead, weeks above the start, every level and the finish; coloured level cards; no mini mosaics', () => {
+test('the Method (Julia\'s slide of 28 Nov): one intro paragraph as a lead, ten weeks, weeks above the start, every level with four points, two integration breaks between the levels and the finish at week 10; coloured level cards; no mini mosaics', () => {
   const process = section('process');
   const p = content.process;
   assert.ok(process.includes(`<h2 id="process-title">${esc(p.heading)}</h2>\n    <p class="lead">${esc(p.intro)}</p>`));
-  assert.ok(!('levels_intro' in p) && p.intro.endsWith('we work through three levels.'));
+  assert.ok(p.intro.includes('over ten weeks') && p.intro.endsWith('we work through three levels.'));
   assert.ok(process.includes(`<span class="path__weeks caps">${esc(p.start_weeks)}</span><span class="path__end-label caps">${esc(p.start_label)}</span>`));
   assert.ok(process.includes(`<span class="path__weeks caps">${esc(p.finish_weeks)}</span><span class="path__end-label caps">${esc(p.finish_label)}</span>`));
+  assert.equal(p.finish_weeks, 'Week 10');
   p.levels.forEach((level, i) => {
     assert.ok(process.includes(`<span class="path__marker">${i + 1}</span>\n          <span class="path__weeks caps">${esc(level.weeks)}</span>\n          <div class="level level--${i + 1}">`), `level ${i + 1}`);
-    assert.ok(process.includes(`<h3 class="level__name">${esc(level.name)}</h3>`));
+    assert.ok(process.includes(`<h3 class="level__name">${esc(level.name)}</h3>\n            <ul class="level__list">\n${level.items.map((item) => `              <li>${esc(item)}</li>`).join('\n')}\n            </ul>`), `level ${i + 1} lists its four points`);
+    assert.equal(level.items.length, 4);
   });
-  assert.equal(p.levels[0].text.slice(0, 27), 'Make room for your ambition');
+  assert.deepEqual(p.levels.map((l) => [l.name, l.weeks]), [['Life Foundation', 'Weeks 2-3'], ['Professional Fulfillment', 'Weeks 5-6'], ['Visibility & Influence', 'Weeks 8-9']]);
+  const stops = [...process.matchAll(/<li class="path__(step|break)">/g)].map((m) => m[1]);
+  assert.deepEqual(stops, ['step', 'break', 'step', 'break', 'step'], 'a break after the first and the second level');
+  p.breaks.forEach((week) => assert.ok(process.includes(`<li class="path__break">\n          <span class="path__dot path__dot--break" aria-hidden="true"></span>\n          <span class="path__weeks caps">${esc(week)}</span>\n          <span class="path__pill">${esc(p.break_label)}</span>`), `${week}: the break on the line`));
+  assert.deepEqual(p.breaks, ['Week 4', 'Week 7']);
   assert.ok(!process.includes('class="mini"'));
 });
 
@@ -307,39 +318,50 @@ test('What\'s included (slide 7): six tiles with an icon in an aubergine circle,
   assert.equal(p.heading, "What's included, in every tier");
 });
 
-test('Pricing (Julia\'s slide of 18 Nov): the cohort line, the heading Choose Your Experience, the invoices line with a check above the cards, three coloured cards with one price each and "(excl. VAT)" beside it, no spots, the intro and the list or the line, the badge on Plus only; under the cards only the buttons', () => {
+test('Pricing as a table (29 Nov): the cohort line, the heading, the invoices line with a check, then the three plans as header cards with one price each and "(excl. VAT)", the badge on Plus only, and a row per thing that is in with a check, a dash or a text per plan; under the table only the buttons', () => {
   const pricing = section('pricing');
   const p = content.pricing;
   assert.ok(pricing.includes(`<p class="pricing__label caps">${esc(p.subheading)} · ${esc(p.total_spots).replace(/ /g, '&nbsp;')}</p>\n    <h2 id="pricing-title">${esc(p.heading)}</h2>\n    <p class="pricing__invoice"><span class="circle circle--aubergine" aria-hidden="true"><svg class="icon"`));
   assert.equal(p.heading, 'Choose Your Experience');
   assert.ok(pricing.includes('2027 · 8&nbsp;spots&nbsp;in&nbsp;total</p>'), 'the spots hold together, the line may break before the dot');
-  assert.ok(pricing.includes(`<span>${esc(p.invoice_note)}</span></p>`) && p.invoice_note.endsWith('plus a short letter for your manager.'));
-  assert.ok(pricing.indexOf('pricing__invoice') < pricing.indexOf('<ul class="tiers">'), 'the invoices line stands above the cards');
+  assert.ok(pricing.includes(`<span>${esc(p.invoice_note)}</span></p>`));
+  assert.ok(pricing.indexOf('pricing__invoice') < pricing.indexOf('<table class="plans">'), 'the invoices line stands above the table');
   assert.equal(ICONS.invoice, 'check');
-  const tiers = pricing.match(/<li class="tier tier--\w+">[^]*?\n      <\/li>/g) || [];
-  assert.equal(tiers.length, 3);
-  assert.ok(tiers[0].includes('tier--core') && tiers[1].includes('tier--plus') && tiers[2].includes('tier--premium'));
-  tiers.forEach((tier, i) => {
+  assert.equal(ICONS['plan-yes'], 'check');
+  const heads = pricing.match(/<th scope="col" class="plans__plan">[^]*?<\/th>/g) || [];
+  assert.equal(heads.length, 3);
+  assert.ok(pricing.includes('<thead>\n        <tr>\n          <td class="plans__corner"></td>'), 'an empty corner over the row names');
+  heads.forEach((head, i) => {
     const t = p.tiers[i];
-    assert.ok(tier.includes(`<p class="tier__price"><span class="tier__amount">${esc(t.price)}</span> <span class="tier__vat">${esc(p.vat_label)}</span></p>`), `${t.name}: the price with the VAT note beside it`);
-    assert.ok(tier.includes(`<p class="tier__intro">${esc(t.intro)}</p>`));
-    assert.ok(!tier.includes('tier__terms') && !tier.includes('tier__was') && !tier.includes('tier__arrow'), `${t.name}: no spots, no first price, no arrow`);
+    assert.ok(head.includes(`<div class="plan plan--${['core', 'plus', 'premium'][i]}">\n              <h3 class="plan__name">${esc(t.name)}</h3>\n              <p class="plan__price"><span class="plan__amount">${esc(t.price)}</span> <span class="plan__vat">${esc(p.vat_label)}</span></p>`), `${t.name}: name, price and the VAT note`);
   });
   assert.equal(p.vat_label, '(excl. VAT)');
   assert.deepEqual(p.tiers.map((t) => t.price), ['€800', '€1,100', '€1,900']);
-  assert.deepEqual(p.tiers.map((t) => t.spots), ['', '', '']);
-  const list = tiers[0].match(/<ul class="tier__list">[^]*?<\/ul>/)[0];
-  assert.equal(count(list, /<li>/g), 5);
-  p.tiers[0].items.forEach((item) => assert.ok(list.includes(`<li>${esc(item)}</li>`)));
-  assert.ok(list.includes('<li>Post course &quot;check-in&quot; group session</li>'));
-  assert.ok(tiers[1].includes(`<p class="tier__line">${esc(p.tiers[1].items[0])}</p>`) && !tiers[1].includes('tier__list'));
-  assert.ok(tiers[2].includes(`<p class="tier__line">${esc(p.tiers[2].items[0])}</p>`) && !tiers[2].includes('tier__list'));
-  assert.ok(tiers[1].endsWith(`<p class="tier__badge">${esc(p.tiers[1].badge)}</p>\n      </li>`), 'Most recommended at the foot of Plus');
-  assert.equal(p.tiers[1].badge, 'Most recommended');
-  assert.equal(count(pricing, /tier__badge/g), 1, 'a badge on Plus only');
-  assert.ok(!pricing.includes('pricing__note') && !/founding member|better price than future cohorts|up to 5 spots|only 2 spots|€995|€795/.test(html), 'the founding note, the spots and the old prices are gone');
-  assert.ok(pricing.includes('<div class="pricing__call">\n        <div class="pricing__cta">'), 'under the cards only the call button on the left');
-  assert.ok(!pricing.includes('tier__text') && !pricing.includes('pricing__sub'));
+  assert.ok(heads[1].includes(`<p class="plan__badge">${esc(p.tiers[1].badge)}</p>`) && p.tiers[1].badge === 'Most recommended');
+  assert.equal(count(pricing, /plan__badge/g), 1, 'a badge on Plus only');
+  const rows = pricing.match(/<tr>\n          <th scope="row" class="plans__feature">[^]*?<\/tr>/g) || [];
+  assert.equal(rows.length, p.features.length);
+  assert.ok(p.features.length >= 9);
+  const cellOf = (value) => {
+    if (value === true) return `<td class="plans__cell plans__cell--yes"><svg class="icon"`;
+    if (value === false) return `<td class="plans__cell plans__cell--no"><span class="plans__dash" aria-hidden="true"></span><span class="sr-only">${esc(p.not_included_label)}</span></td>`;
+    return `<td class="plans__cell plans__cell--text">${esc(value)}</td>`;
+  };
+  rows.forEach((row, i) => {
+    const f = p.features[i];
+    assert.ok(row.includes(`<th scope="row" class="plans__feature">${esc(f.name)}</th>`), `row ${i}: its name`);
+    for (const plan of ['core', 'plus', 'premium']) assert.ok(row.includes(cellOf(f[plan])), `row ${i}, ${plan}: ${String(f[plan])}`);
+    if (f.core === true) assert.ok(row.includes(`<span class="sr-only">${esc(p.included_label)}</span></td>`));
+  });
+  const yes = p.features.flatMap((f) => [f.core, f.plus, f.premium]).filter((v) => v === true).length;
+  const no = p.features.flatMap((f) => [f.core, f.plus, f.premium]).filter((v) => v === false).length;
+  assert.equal(count(pricing, /plans__cell--yes/g), yes);
+  assert.equal(count(pricing, /plans__cell--no/g), no);
+  assert.ok(no >= 3 && yes >= 24, 'the dashes show what the cheaper plans leave out');
+  assert.ok(p.features.every((f) => f.premium !== false), 'Premium leaves nothing out');
+  assert.ok(!pricing.includes('tier__') && !pricing.includes('pricing__note') && !/founding member|up to 5 spots|only 2 spots|€995|€795/.test(html), 'the cards with lists, the founding note, the spots and the old prices are gone');
+  assert.ok(pricing.indexOf('</table>') < pricing.indexOf('<div class="pricing__actions">') && pricing.includes('<div class="pricing__call">\n        <div class="pricing__cta">'), 'under the table only the call button on the left');
+  assert.ok(!/[\u2013\u2014]/.test(pricing), 'the dash of a cell is drawn by CSS, not a dash character');
 });
 
 test('Meet your mentor: a navy band, the six paragraphs of Julia\'s document (the book title in italic), the sticky portrait without tiles, no figures any more', () => {
@@ -455,10 +477,11 @@ test('the closing band (Julia\'s screenshot of 17 Nov): the two large lines of t
   assert.ok(!/One year from now/.test(html));
 });
 
-test('icons: nineteen places, every icon an inline svg with one stroke, aria-hidden, without text; five arrows; the footer and the legal line', () => {
-  assert.equal(Object.keys(ICONS).length, 19);
+test('icons: twenty places, every icon an inline svg with one stroke, aria-hidden, without text (the check of the plans table once per included cell); five arrows; the footer and the legal line', () => {
+  assert.equal(Object.keys(ICONS).length, 20);
   const icons = html.match(/<svg class="icon"[^]*?<\/svg>/g) || [];
-  assert.equal(icons.length, 19);
+  const checks = content.pricing.features.flatMap((f) => [f.core, f.plus, f.premium]).filter((v) => v === true).length;
+  assert.equal(icons.length, 19 + checks);
   for (const svg of icons) {
     assert.ok(svg.includes('stroke="currentColor" stroke-width="1.5"') && svg.includes('aria-hidden="true"') && svg.includes('focusable="false"'));
     assert.ok(!/<(text|image|script)\b/.test(svg));

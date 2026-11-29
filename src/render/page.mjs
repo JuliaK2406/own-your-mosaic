@@ -261,9 +261,9 @@ function bridge(ctx) {
 </section>`;
 }
 
-// Roadmap: an aubergine band after Julia's slide 8. On the left the label, the heading "What
-// you walk away with", the second label and the four inputs as filled tiles (champagne, navy,
-// a lighter aubergine, gold). On the right the title of the list in champagne, the four numbered
+// Roadmap: an aubergine band after Julia's slide 8, with her changes of 28 Nov. On the left the
+// heading "What you walk away with", the label and the four inputs as filled tiles (champagne,
+// navy, a lighter aubergine, gold). On the right the label "The outcome" over the four numbered
 // points, each with its lead in champagne, on a thin line, and under a rule the line about the
 // circle with a star. One column on the phone: the left part, then the right.
 function promise(ctx) {
@@ -273,7 +273,6 @@ function promise(ctx) {
   return `<section class="section promise band band--aubergine" aria-labelledby="promise-title">
   <div class="container promise__grid">
     <div class="promise__copy">
-      <p class="promise__label caps">${esc(p.label)}</p>
       <h2 id="promise-title">${esc(p.heading)}${draftTag(ctx, 'promise.heading')}</h2>
       <p class="promise__label promise__label--inputs caps">${esc(p.inputs_label)}</p>
       <ul class="inputs">
@@ -281,7 +280,7 @@ ${inputs}
       </ul>
     </div>
     <div class="roadmap">
-      <h3 class="roadmap__title">${esc(p.list_heading)}</h3>
+      <p class="roadmap__label caps">${esc(p.label)}</p>
       <ol class="roadmap__list">
 ${outcomes}
       </ol>
@@ -291,19 +290,33 @@ ${outcomes}
 </section>`;
 }
 
-// The path: start label, three level cards, finish label, joined by a thin line (vertical on
-// the phone, horizontal from 900 px), with the weeks above every point. The cards carry the
-// colours of Julia's pyramid: champagne, navy, aubergine. Texts after her slide 4.
+// The path, after Julia's slide of 28 Nov: start label, three level cards with four points
+// each, two integration breaks between them (a hollow gold dot on the line, the week above, a
+// gold pill), finish label, all joined by a thin line (vertical on the phone, horizontal from
+// 900 px), with the weeks above every point. The cards carry the colours of Julia's pyramid:
+// champagne, navy, aubergine.
 function process(ctx) {
   const p = ctx.content.process;
-  const levels = p.levels.map((level, i) => `        <li class="path__step">
+  const level = (lv, i) => `        <li class="path__step">
           <span class="path__marker">${i + 1}</span>
-          <span class="path__weeks caps">${esc(level.weeks)}</span>
+          <span class="path__weeks caps">${esc(lv.weeks)}</span>
           <div class="level level--${i + 1}">
-            <h3 class="level__name">${esc(level.name)}</h3>
-            <p>${esc(level.text)}</p>
+            <h3 class="level__name">${esc(lv.name)}</h3>
+            <ul class="level__list">
+${lv.items.map((item) => `              <li>${esc(item)}</li>`).join('\n')}
+            </ul>
           </div>
-        </li>`).join('\n');
+        </li>`;
+  const pause = (weeks) => `        <li class="path__break">
+          <span class="path__dot path__dot--break" aria-hidden="true"></span>
+          <span class="path__weeks caps">${esc(weeks)}</span>
+          <span class="path__pill">${esc(p.break_label)}</span>
+        </li>`;
+  const stops = [];
+  p.levels.forEach((lv, i) => {
+    stops.push(level(lv, i));
+    if (p.breaks[i]) stops.push(pause(p.breaks[i]));
+  });
   return `<section class="section section--deep process" aria-labelledby="process-title">
   <div class="container">
     <h2 id="process-title">${esc(p.heading)}</h2>
@@ -312,7 +325,7 @@ function process(ctx) {
     <div class="path">
       <div class="path__end path__end--start"><span class="path__dot" aria-hidden="true"></span><span class="path__weeks caps">${esc(p.start_weeks)}</span><span class="path__end-label caps">${esc(p.start_label)}</span></div>
       <ol class="path__levels">
-${levels}
+${stops.join('\n')}
       </ol>
       <div class="path__end path__end--finish"><span class="path__dot" aria-hidden="true"></span><span class="path__weeks caps">${esc(p.finish_weeks)}</span><span class="path__end-label caps">${esc(p.finish_label)}</span></div>
     </div>${quotesIn(ctx, 'process')}
@@ -351,34 +364,52 @@ ${items}
 </section>`;
 }
 
-// Pricing, after Julia's price slide of 18 Nov: the cohort line in capitals (the spots after
-// the dot held together by no-break spaces, so the phone breaks the line before the dot), the
-// heading, then the line about the invoices with a check mark in an aubergine circle (above
-// the cards, where the phone shows it before the column of cards), three filled cards
-// (champagne, navy, aubergine) with a gold line on top, in each the price with "(excl. VAT)"
-// beside it, the spots where a tier has them (none since 18 Nov), the intro line and the list
-// of what is in (Core: five points; Plus and Premium: one line), and at the foot of a card its
-// badge where it has one ("Most recommended" on Plus). Under the cards the call button; beside
-// it, for those who have decided, the deposit: a lead line, the outline button and its note.
+// Pricing: the cohort line in capitals (the spots after the dot held together by no-break
+// spaces, so the phone breaks the line before the dot), the heading, the line about the
+// invoices with a check mark in an aubergine circle, then the plans as a table (Stas's idea of
+// 29 Nov): the header row carries the three plans as filled cards (champagne, navy, aubergine,
+// a gold line on top) with the name, the price with "(excl. VAT)" and the badge where a plan
+// has one; the rows under it say what is in: a gold check mark, a short dash (not in) or a
+// text, with a hidden word for screen readers. Under the table the call button; beside it,
+// for those who have decided, the deposit: a lead line, the outline button and its note.
 function pricing(ctx) {
   const p = ctx.content.pricing;
   const d = ctx.content.deposit;
   const kinds = ['core', 'plus', 'premium'];
-  const tiers = p.tiers.map((tier, i) => `      <li class="tier tier--${kinds[i] || 'core'}">
-        <h3 class="tier__name">${esc(tier.name)}</h3>
-        <p class="tier__price"><span class="tier__amount">${esc(tier.price)}</span> <span class="tier__vat">${esc(p.vat_label)}</span></p>
-${String(tier.spots || '').trim() ? `        <p class="tier__terms">${esc(tier.spots)}</p>\n` : ''}        <p class="tier__intro">${esc(tier.intro)}</p>
-${tier.items.length > 1 ? `        <ul class="tier__list">\n${tier.items.map((item) => `          <li>${esc(item)}</li>`).join('\n')}\n        </ul>` : `        <p class="tier__line">${esc(tier.items[0])}</p>`}
-${String(tier.badge || '').trim() ? `        <p class="tier__badge">${esc(tier.badge)}</p>\n` : ''}      </li>`).join('\n');
+  const heads = p.tiers.map((tier, i) => `          <th scope="col" class="plans__plan">
+            <div class="plan plan--${kinds[i] || 'core'}">
+              <h3 class="plan__name">${esc(tier.name)}</h3>
+              <p class="plan__price"><span class="plan__amount">${esc(tier.price)}</span> <span class="plan__vat">${esc(p.vat_label)}</span></p>
+${String(tier.badge || '').trim() ? `              <p class="plan__badge">${esc(tier.badge)}</p>\n` : ''}            </div>
+          </th>`).join('\n');
+  const cell = (value) => {
+    if (value === true) return `<td class="plans__cell plans__cell--yes">${icon('plan-yes')}<span class="sr-only">${esc(p.included_label)}</span></td>`;
+    if (value === false) return `<td class="plans__cell plans__cell--no"><span class="plans__dash" aria-hidden="true"></span><span class="sr-only">${esc(p.not_included_label)}</span></td>`;
+    return `<td class="plans__cell plans__cell--text">${esc(value)}</td>`;
+  };
+  const rows = p.features.map((f) => `        <tr>
+          <th scope="row" class="plans__feature">${esc(f.name)}</th>
+          ${cell(f.core)}
+          ${cell(f.plus)}
+          ${cell(f.premium)}
+        </tr>`).join('\n');
   return `<section class="section section--deep pricing" aria-labelledby="pricing-title">
   <div class="container">
     <p class="pricing__label caps">${esc(p.subheading)} · ${esc(p.total_spots).replace(/ /g, '&nbsp;')}${draftTag(ctx, 'pricing.subheading')}</p>
     <h2 id="pricing-title">${esc(p.heading)}</h2>
     <p class="pricing__invoice">${circle('invoice', 'circle--aubergine')}<span>${esc(p.invoice_note)}</span></p>
-    ${draftLine(ctx, 'pricing.tiers')}
-    <ul class="tiers">
-${tiers}
-    </ul>
+    ${draftLine(ctx, 'pricing.features')}
+    <table class="plans">
+      <thead>
+        <tr>
+          <td class="plans__corner"></td>
+${heads}
+        </tr>
+      </thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
     <div class="pricing__actions">
       <div class="pricing__call">
         <div class="pricing__cta">${registerButton(ctx, 'pricing')}</div>

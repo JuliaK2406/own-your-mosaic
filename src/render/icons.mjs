@@ -31,6 +31,7 @@ export const ICONS = {
   'approach-2': 'heart-handshake', // practical mentoring with genuine care
   // Prices
   'invoice': 'check',          // invoices available for employer or L&D budgets
+  'plan-yes': 'check',         // a row of the plans table that a plan includes
   // Practical details
   'card-0': 'calendar-days',  // 8 weeks
   'card-1': 'clock',          // Weekday evenings
