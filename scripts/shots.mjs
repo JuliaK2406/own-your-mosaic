@@ -36,6 +36,7 @@
 //                                  every block that mentions the weeks, the Method, the Roadmap and
 //                                  the plans at 390 and 1440, the Method and the plans at 900 as well
 //   dec1 (--set dec1, 1 Dec): the plans and the closing band at 390 and 1440
+//   dec2 (--set dec2, 2 Dec): the plans at 390, 900 and 1440
 //   cohort (--set cohort, 16 Nov, Julia's document): full pages at 360, 390 and 1440, the first
 //                                  screen and every changed block (Problem, Roadmap, Method,
 //                                  What's included, Pricing, Meet your mentor, the approach cards,
@@ -89,6 +90,7 @@ export const SETS = {
   prices18: { 360: [], 390: ['who', 'pricing'], 834: [], 900: ['pricing'], 1280: [], 1440: ['who', 'pricing'] },
   nov29: { 360: ['full'], 390: ['full', 'hero', 'shift', 'promise', 'method', 'package', 'pricing', 'logistics', 'faq'], 834: [], 900: ['method', 'pricing'], 1280: [], 1440: ['full', 'hero', 'shift', 'promise', 'method', 'package', 'pricing', 'logistics', 'faq'] },
   dec1: { 360: [], 390: ['pricing', 'closing'], 834: [], 900: [], 1280: [], 1440: ['pricing', 'closing'] },
+  dec2: { 360: [], 390: ['pricing'], 834: [], 900: ['pricing'], 1280: [], 1440: ['pricing'] },
   live: { 390: ['hero'], 1440: ['hero', 'group'] },
 };
 const BLOCKS = { topbar: '.topbar', who: '.who', shift: '.shift', problem: '.bridge', bridge: '.bridge', promise: '.promise', method: '.process', process: '.process', package: '.package', pricing: '.pricing', mentor: '.proof', bring: '.approach', approach: '.approach', logistics: '.logistics', faq: '.faq', closing: '.closing' };

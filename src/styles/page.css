@@ -1199,12 +1199,13 @@ a:hover {
   }
 }
 
-/* Pricing: the cohort line in capitals, the heading, the line about the invoices in a box with
-   a gold border and a check mark, then the plans as a table. The header row carries the three
-   plans as filled cards (champagne, navy, aubergine, a gold line on top) with the name, the
-   price, "(excl. VAT)" and the badge; the rows under it name what is in, with a gold check
-   mark, a short dash or a text in each plan's column. Narrow plan columns on the phone, the
-   cards grow from 900 px. */
+/* Pricing, after Julia's table slide of 2 Dec: the cohort line in capitals, the heading on two
+   lines, then the plans as a table. The header row carries the three plans as filled cards
+   (champagne, navy, aubergine, a gold line on top) with the name, the price and "(excl. VAT)",
+   the badge as a champagne strip over the card that has one; the rows under it name what is
+   in, with a gold check mark, a short dash or a text in each plan's column; under the table
+   the line about the invoices with a gold check. Narrow plan columns on the phone, the cards
+   grow from 900 px. */
 
 .pricing__label {
   margin: 0 0 var(--s-3);
@@ -1219,24 +1220,22 @@ a:hover {
 .pricing__invoice {
   display: flex;
   align-items: center;
-  gap: var(--s-4);
-  margin: 0 0 var(--s-5);
-  padding: var(--s-3) var(--s-4);
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
   max-width: none;
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
-  background: var(--porcelain);
   font-weight: 600;
 }
 
-.pricing__invoice .circle {
-  width: 36px;
-  height: 36px;
+.pricing__mark {
+  display: inline-flex;
+  flex: none;
 }
 
-.pricing__invoice .circle .icon {
-  width: 18px;
-  height: 18px;
+.pricing__mark .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+  stroke-width: 2.5;
 }
 
 .plans {
@@ -1403,7 +1402,7 @@ a:hover {
     width: 40%;
   }
   .plans__plan {
-    padding: 0 var(--s-2);
+    padding: 32px var(--s-2) 0;   /* room for the badge strip over the card */
   }
   .plan {
     padding: var(--s-4);
@@ -1421,11 +1420,7 @@ a:hover {
     font-size: var(--secondary-size);
   }
   .plan__badge {
-    position: static;
-    transform: none;
-    display: inline-block;
-    margin-top: var(--s-3);
-    padding: 4px 12px;
+    padding: 4px 14px;
     font-size: 0.8125rem;
   }
   .plans tbody th,

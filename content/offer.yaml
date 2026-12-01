@@ -107,11 +107,12 @@ package:   # slide 7
   after_label: "After week 10"
   after_text: "**A group calibration session** one month after the program, to check progress and adjust your roadmap. And you're invited to the **Mosaic of Life alumni club**: an active community of women on the same path."
 
-pricing:   # Julia's prices of 18 Nov; since 29 Nov what is in stands in a table under the three plans (Stas's idea); since 1 Dec every 1:1 session is a row of its own (Julia's feedback)
-  heading: "Choose Your Experience"
+pricing:   # Julia's table slide of 2 Dec: the heading with the early-bird line, nine rows, one row for the 1:1 sessions, the invoices line under the table
+  heading: "Choose your experience"
+  heading_more: "(early-bird rates)"
   subheading: "Founding cohort, January 2027"
   total_spots: "8 spots in total"
-  invoice_note: "Invoices available for employer or L&D budgets, plus a short letter for your manager."
+  invoice_note: "Invoices available for employer or L&D budgets"
   vat_label: "(excl. VAT)"
   tiers:
     - { name: "Core", price: "€800", badge: "" }
@@ -120,18 +121,15 @@ pricing:   # Julia's prices of 18 Nov; since 29 Nov what is in stands in a table
   included_label: "Included"           # read out by screen readers for a check mark (not visible)
   not_included_label: "Not included"   # the same for a dash
   features:   # one row each: true = a check mark, false = a dash, a text = that text in the cell
-    - { name: "Mosaic of Life diagnostic", core: true, plus: true, premium: true }
-    - { name: "8 live group sessions, 90 minutes each", core: true, plus: true, premium: true }
-    - { name: "Masterminds: Q&A and discussion", core: true, plus: true, premium: true }
-    - { name: "Online tools library, plus one month after", core: true, plus: true, premium: true }
-    - { name: "Active group chat during the program", core: true, plus: true, premium: true }
-    - { name: "Session recordings, plus one month after", core: true, plus: true, premium: true }
-    - { name: 'Post course "check-in" group session', core: true, plus: true, premium: true }
-    - { name: "Mosaic of Life alumni club", core: true, plus: true, premium: true }
-    - { name: "Individual 1:1 mentoring session 1 (90 min)", core: false, plus: true, premium: true }
-    - { name: "Individual 1:1 mentoring session 2 (90 min)", core: false, plus: false, premium: true }
-    - { name: "Individual 1:1 mentoring session 3 (90 min)", core: false, plus: false, premium: true }
-    - { name: "Individual 1:1 mentoring session 4 (90 min)", core: false, plus: false, premium: true }
+    - { name: "Mosaic of Life Diagnostic", core: true, plus: true, premium: true }
+    - { name: "Online group sessions x 8", core: true, plus: true, premium: true }
+    - { name: "Q&A and interactive discussions", core: true, plus: true, premium: true }
+    - { name: "Online Tools Library", core: true, plus: true, premium: true }
+    - { name: "Group chat during the program", core: true, plus: true, premium: true }
+    - { name: "Session recordings", core: true, plus: true, premium: true }
+    - { name: 'BONUS: Post course "check-in" group session', core: true, plus: true, premium: true }
+    - { name: "BONUS: Mosaic of Life alumni club", core: true, plus: true, premium: true }
+    - { name: "1:1 mentoring session with Julia", core: false, plus: "1 session", premium: "4 sessions" }
 
 proof:   # the text of Julia's document (16 Nov)
   heading: "Meet Your Mentor"

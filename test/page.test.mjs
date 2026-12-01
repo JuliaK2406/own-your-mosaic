@@ -319,14 +319,16 @@ test('What\'s included (slide 7): six tiles with an icon in an aubergine circle,
   assert.equal(p.heading, "What's included, in every tier");
 });
 
-test('Pricing as a table (29 Nov): the cohort line, the heading, the invoices line with a check, then the three plans as header cards with one price each and "(excl. VAT)", the badge on Plus only, and a row per thing that is in with a check, a dash or a text per plan; under the table only the buttons', () => {
+test('Pricing as a table (Julia\'s slide of 2 Dec): the cohort line, the heading with its early-bird line, the three plans as header cards with one price each and "(excl. VAT)", the badge over Plus only, a row per thing that is in with a check, a dash or a text per plan, the invoices line with a check under the table, then only the buttons', () => {
   const pricing = section('pricing');
   const p = content.pricing;
-  assert.ok(pricing.includes(`<p class="pricing__label caps">${esc(p.subheading)} · ${esc(p.total_spots).replace(/ /g, '&nbsp;')}</p>\n    <h2 id="pricing-title">${esc(p.heading)}</h2>\n    <p class="pricing__invoice"><span class="circle circle--aubergine" aria-hidden="true"><svg class="icon"`));
-  assert.equal(p.heading, 'Choose Your Experience');
+  assert.ok(pricing.includes(`<p class="pricing__label caps">${esc(p.subheading)} · ${esc(p.total_spots).replace(/ /g, '&nbsp;')}</p>\n    <h2 id="pricing-title">${esc(p.heading)}<br>${esc(p.heading_more)}</h2>`));
+  assert.equal(p.heading, 'Choose your experience');
+  assert.equal(p.heading_more, '(early-bird rates)');
   assert.ok(pricing.includes('2027 · 8&nbsp;spots&nbsp;in&nbsp;total</p>'), 'the spots hold together, the line may break before the dot');
-  assert.ok(pricing.includes(`<span>${esc(p.invoice_note)}</span></p>`));
-  assert.ok(pricing.indexOf('pricing__invoice') < pricing.indexOf('<table class="plans">'), 'the invoices line stands above the table');
+  assert.ok(pricing.includes(`</table>\n    <p class="pricing__invoice"><span class="pricing__mark" aria-hidden="true"><svg class="icon"`), 'the invoices line stands under the table with a check');
+  assert.ok(pricing.includes(`<span>${esc(p.invoice_note)}</span></p>`) && p.invoice_note === 'Invoices available for employer or L&D budgets');
+  assert.ok(pricing.indexOf('</table>') < pricing.indexOf('pricing__invoice') && pricing.indexOf('pricing__invoice') < pricing.indexOf('<div class="pricing__actions">'));
   assert.equal(ICONS.invoice, 'check');
   assert.equal(ICONS['plan-yes'], 'check');
   const heads = pricing.match(/<th scope="col" class="plans__plan">[^]*?<\/th>/g) || [];
@@ -358,12 +360,13 @@ test('Pricing as a table (29 Nov): the cohort line, the heading, the invoices li
   const no = p.features.flatMap((f) => [f.core, f.plus, f.premium]).filter((v) => v === false).length;
   assert.equal(count(pricing, /plans__cell--yes/g), yes);
   assert.equal(count(pricing, /plans__cell--no/g), no);
-  assert.ok(no >= 3 && yes >= 24, 'the dashes show what the cheaper plans leave out');
+  assert.ok(no >= 1 && yes >= 24, 'the dash shows what Core leaves out');
   assert.ok(p.features.every((f) => f.premium !== false), 'Premium leaves nothing out');
-  const sessions = p.features.filter((f) => /1:1 mentoring session \d/.test(f.name));
-  assert.equal(sessions.length, 4, 'one row per 1:1 session (Julia, 1 Dec)');
-  assert.deepEqual(sessions.map((f) => [f.core, f.plus, f.premium]), [[false, true, true], [false, false, true], [false, false, true], [false, false, true]], 'Plus has the first session, Premium all four');
-  assert.ok(!/after the program, to implement|during the program \(90/.test(html), 'no split into during and after');
+  assert.equal(p.features.length, 9, 'the nine rows of Julia\'s slide');
+  assert.deepEqual(p.features.map((f) => f.name), ['Mosaic of Life Diagnostic', 'Online group sessions x 8', 'Q&A and interactive discussions', 'Online Tools Library', 'Group chat during the program', 'Session recordings', 'BONUS: Post course "check-in" group session', 'BONUS: Mosaic of Life alumni club', '1:1 mentoring session with Julia']);
+  const sessions = p.features[8];
+  assert.deepEqual([sessions.core, sessions.plus, sessions.premium], [false, '1 session', '4 sessions'], 'one row for the 1:1 sessions (Julia, 2 Dec)');
+  assert.ok(!/after the program, to implement|during the program \(90|mentoring session \d/.test(html), 'no split, no row per session');
   assert.ok(!pricing.includes('tier__') && !pricing.includes('pricing__note') && !/founding member|up to 5 spots|only 2 spots|€995|€795/.test(html), 'the cards with lists, the founding note, the spots and the old prices are gone');
   assert.ok(pricing.indexOf('</table>') < pricing.indexOf('<div class="pricing__actions">') && pricing.includes('<div class="pricing__call">\n        <div class="pricing__cta">'), 'under the table only the call button on the left');
   assert.ok(!/[\u2013\u2014]/.test(pricing), 'the dash of a cell is drawn by CSS, not a dash character');

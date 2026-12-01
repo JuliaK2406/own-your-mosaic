@@ -365,14 +365,15 @@ ${items}
 </section>`;
 }
 
-// Pricing: the cohort line in capitals (the spots after the dot held together by no-break
-// spaces, so the phone breaks the line before the dot), the heading, the line about the
-// invoices with a check mark in an aubergine circle, then the plans as a table (Stas's idea of
-// 29 Nov): the header row carries the three plans as filled cards (champagne, navy, aubergine,
-// a gold line on top) with the name, the price with "(excl. VAT)" and the badge where a plan
+// Pricing, after Julia's table slide of 2 Dec: the cohort line in capitals (the spots after
+// the dot held together by no-break spaces, so the phone breaks the line before the dot), the
+// heading with its early-bird line under it, then the plans as a table: the header row carries
+// the three plans as filled cards (champagne, navy, aubergine, a gold line on top) with the
+// name and the price with "(excl. VAT)", the badge as a strip over the card of the plan that
 // has one; the rows under it say what is in: a gold check mark, a short dash (not in) or a
-// text, with a hidden word for screen readers. Under the table the call button; beside it,
-// for those who have decided, the deposit: a lead line, the outline button and its note.
+// text, with a hidden word for screen readers. Under the table the line about the invoices
+// with a gold check, then the call button; beside it, for those who have decided, the
+// deposit: a lead line, the outline button and its note.
 function pricing(ctx) {
   const p = ctx.content.pricing;
   const d = ctx.content.deposit;
@@ -397,8 +398,7 @@ ${String(tier.badge || '').trim() ? `              <p class="plan__badge">${esc(
   return `<section class="section section--deep pricing" aria-labelledby="pricing-title">
   <div class="container">
     <p class="pricing__label caps">${esc(p.subheading)} · ${esc(p.total_spots).replace(/ /g, '&nbsp;')}${draftTag(ctx, 'pricing.subheading')}</p>
-    <h2 id="pricing-title">${esc(p.heading)}</h2>
-    <p class="pricing__invoice">${circle('invoice', 'circle--aubergine')}<span>${esc(p.invoice_note)}</span></p>
+    <h2 id="pricing-title">${esc(p.heading)}<br>${esc(p.heading_more)}</h2>
     ${draftLine(ctx, 'pricing.features')}
     <table class="plans">
       <thead>
@@ -411,6 +411,7 @@ ${heads}
 ${rows}
       </tbody>
     </table>
+    <p class="pricing__invoice"><span class="pricing__mark" aria-hidden="true">${icon('invoice')}</span><span>${esc(p.invoice_note)}</span></p>
     <div class="pricing__actions">
       <div class="pricing__call">
         <div class="pricing__cta">${registerButton(ctx, 'pricing')}</div>

@@ -85,6 +85,7 @@ const SHAPE = {
   package: { heading: 'string', items: [{ title: 'string', text: 'string' }, 6], after_label: 'string', after_text: 'string' },
   pricing: {
     heading: 'string',
+    heading_more: 'string',
     subheading: 'string',
     total_spots: 'string',
     invoice_note: 'string',

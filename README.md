@@ -97,12 +97,13 @@ The shift, `process`, `package`, `pricing` или `logistics`), `text` это а
 `process` (слайд от 28 ноября: абзац `intro`, путь метода с неделями `weeks`, у каждого
 уровня четыре пункта `items`, два перерыва `breaks` с подписью `break_label`), `package` (слайд 7:
 шесть плиток `items` с `title` и `text`, полоса `after_label` и `after_text`), `pricing`
-(с 29 ноября таблица: строка `subheading` и `total_spots` над заголовком, строка
-`invoice_note` с галочкой, три тарифа `tiers` с ценой `price` и плашкой `badge` (сейчас
-только у Plus: «Most recommended») в шапке таблицы, подпись `vat_label` «(excl. VAT)» рядом
-с ценой, строки таблицы `features`: у каждой `name` и три клетки `core`, `plus`, `premium`,
-где `true` это галочка, `false` прочерк, а текст выводится как есть; `included_label`
-и `not_included_label` читают только программы для незрячих), `proof` (шесть абзацев
+(таблица по слайду Юлии от 2 декабря: строка `subheading` и `total_spots` над заголовком,
+заголовок `heading` и вторая его строка `heading_more`, три тарифа `tiers` с ценой `price`
+и плашкой `badge` над карточкой (сейчас только у Plus: «Most recommended») в шапке таблицы,
+подпись `vat_label` «(excl. VAT)» под ценой, строки таблицы `features`: у каждой `name` и три
+клетки `core`, `plus`, `premium`, где `true` это галочка, `false` прочерк, а текст выводится
+как есть; под таблицей строка `invoice_note` с галочкой; `included_label` и
+`not_included_label` читают только программы для незрячих), `proof` (шесть абзацев
 «Meet Your Mentor»), `approach`
 (три карточки «What makes my approach different»), `quotes` (пять цитат клиенток,
 у каждой `at`: блок, в котором она стоит), `logistics` (три карточки `cards` и четыре
@@ -217,6 +218,12 @@ npm run shots -- --set group --out "../screenshots 04в - групповые ф�
 
 ```bash
 npm run shots -- --set buttons --out "../screenshots 05 - кнопки и отзывы"
+```
+
+Набор `dec2` (2 декабря: таблица тарифов на 390, 900 и 1440):
+
+```bash
+npm run shots -- --set dec2 --out "../screenshots 12 - таблица по слайду"
 ```
 
 Набор `dec1` (1 декабря: таблица тарифов и финальная полоса на 390 и 1440):
