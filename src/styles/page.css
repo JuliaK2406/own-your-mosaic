@@ -1897,7 +1897,7 @@ a:hover {
 }
 
 /* Closing band: aubergine across the window, after the January slide of Julia's deck: the
-   heading, the line under it, the italic question in champagne, the two buttons. The tile
+   heading, the line under it, the italic line in champagne, the call button. The tile
    drawings stand at the left and right edges, 200 px above the band's top (over Good to know)
    down into the band; one drawing per width. */
 
@@ -1987,47 +1987,16 @@ a:hover {
   color: var(--champagne);
 }
 
-/* the two buttons side by side (stacked on a narrow phone), the deposit note under its button */
+/* the one button, centred, the width of the paired buttons of before */
 
 .closing__actions {
   display: grid;
   grid-template-columns: minmax(0, var(--cta-width));
   justify-content: center;
-  align-items: start;
-  gap: var(--s-4);
 }
 
 .closing__actions .btn {
   width: 100%;
-}
-
-.closing__deposit {
-  display: grid;
-  justify-items: center;
-}
-
-.closing .deposit__note {
-  margin: var(--s-2) 0 0;
-  max-width: 100%;   /* the width of the button above it: two lines, centred under it */
-  text-align: center;
-  color: var(--on-aubergine);
-  opacity: 0.85;
-}
-
-@media (min-width: 640px) {
-  .closing__actions {
-    grid-template-columns: repeat(2, var(--cta-width));
-  }
-}
-
-.closing .btn--outline {
-  border-color: var(--champagne);
-  color: var(--champagne);
-}
-
-.closing .btn--outline:hover {
-  background: rgba(239, 220, 172, 0.14);
-  color: var(--champagne);
 }
 
 .closing .btn:focus-visible {

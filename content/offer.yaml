@@ -107,7 +107,7 @@ package:   # slide 7
   after_label: "After week 10"
   after_text: "**A group calibration session** one month after the program, to check progress and adjust your roadmap. And you're invited to the **Mosaic of Life alumni club**: an active community of women on the same path."
 
-pricing:   # Julia's prices of 18 Nov; since 29 Nov what is in stands in a table under the three plans (Stas's idea), the rows wait for Julia's judgment
+pricing:   # Julia's prices of 18 Nov; since 29 Nov what is in stands in a table under the three plans (Stas's idea); since 1 Dec every 1:1 session is a row of its own (Julia's feedback)
   heading: "Choose Your Experience"
   subheading: "Founding cohort, January 2027"
   total_spots: "8 spots in total"
@@ -128,8 +128,10 @@ pricing:   # Julia's prices of 18 Nov; since 29 Nov what is in stands in a table
     - { name: "Session recordings, plus one month after", core: true, plus: true, premium: true }
     - { name: 'Post course "check-in" group session', core: true, plus: true, premium: true }
     - { name: "Mosaic of Life alumni club", core: true, plus: true, premium: true }
-    - { name: "1:1 mentoring session with Julia during the program (90 min)", core: false, plus: "1 session", premium: "2 sessions" }
-    - { name: "1:1 sessions after the program, to implement your roadmap", core: false, plus: false, premium: "2 sessions" }
+    - { name: "Individual 1:1 mentoring session 1 (90 min)", core: false, plus: true, premium: true }
+    - { name: "Individual 1:1 mentoring session 2 (90 min)", core: false, plus: false, premium: true }
+    - { name: "Individual 1:1 mentoring session 3 (90 min)", core: false, plus: false, premium: true }
+    - { name: "Individual 1:1 mentoring session 4 (90 min)", core: false, plus: false, premium: true }
 
 proof:   # the text of Julia's document (16 Nov)
   heading: "Meet Your Mentor"

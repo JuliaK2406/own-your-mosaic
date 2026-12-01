@@ -66,12 +66,12 @@ offer page» и её вебинарной презентации «Own Your Mosa
 Tracking IDs, `utm_source` = `own-your-mosaic`, `utm_content` = `topbar`, `hero`,
 `pricing` или `closing`.
 
-Две кнопки депозита «Reserve your spot» (под тарифами, со строкой «Already decided?»
-над кнопкой, и в конце страницы рядом с кнопкой звонка) открывают оплату депозита
-в Stripe `https://buy.stripe.com/5kQaEX5T34WwcXd3dz3AY0a` в новой вкладке. Строка над
-кнопкой, подпись кнопки, подпись под ней и адрес в блоке `deposit` файла `offer.yaml`.
-Метки те же, что у звонка (`utm_content` = `pricing` или `closing`): Stripe хранит
-UTM-метки платёжной ссылки и показывает их в карточке платежа.
+Одна кнопка депозита «Reserve your spot» (под таблицей тарифов, со строкой «Already
+decided?» над кнопкой; с 1 декабря больше нигде) открывает оплату депозита в Stripe
+`https://buy.stripe.com/5kQaEX5T34WwcXd3dz3AY0a` в новой вкладке. Строка над кнопкой,
+подпись кнопки, подпись под ней и адрес в блоке `deposit` файла `offer.yaml`. Метки те же,
+что у звонка (`utm_content` = `pricing`): Stripe хранит UTM-метки платёжной ссылки
+и показывает их в карточке платежа.
 
 ### Цитаты
 
@@ -219,6 +219,12 @@ npm run shots -- --set group --out "../screenshots 04в - групповые ф�
 npm run shots -- --set buttons --out "../screenshots 05 - кнопки и отзывы"
 ```
 
+Набор `dec1` (1 декабря: таблица тарифов и финальная полоса на 390 и 1440):
+
+```bash
+npm run shots -- --set dec1 --out "../screenshots 11 - сессии и депозит"
+```
+
 Набор `nov29` (29 ноября, слайды Юлии и таблица тарифов: страницы целиком, первый экран
 и все блоки, где меняются недели, метод, Roadmap и цены на 390 и 1440, метод и цены ещё
 на 900):
@@ -308,10 +314,10 @@ champagne, navy и баклажан (champagne как заливка это ре
 `registerButton` в `src/render/page.mjs` рисует все четыре кнопки: ссылка на
 `register.url` с метками `utm_source=own-your-mosaic`, `utm_medium=page`,
 `utm_campaign=pilot-2027` и `utm_content` по месту (`topbar`, `hero`, `pricing`,
-`closing`), собранными через `URL` и `searchParams`. `depositButton` рисует две кнопки
-депозита (`btn btn--outline`, под тарифами и в конце) на `deposit.url` с теми же метками
-(`utm_content` = `pricing`, `closing`). Проверка контента требует непустые подписи
-и адреса с `https://` у обеих кнопок.
+`closing`), собранными через `URL` и `searchParams`. `depositButton` рисует одну кнопку
+депозита (`btn btn--outline`, под таблицей тарифов) на `deposit.url` с теми же метками
+(`utm_content` = `pricing`). Проверка контента требует непустые подписи и адреса
+с `https://` у обеих кнопок.
 
 До коммита `1b8a62e` на странице была форма заявки (PROMPT 03: поля, проверка,
 отправка на Apps Script, `verify:form`); её можно вернуть из истории git, если

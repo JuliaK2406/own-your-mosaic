@@ -64,16 +64,16 @@ test('headings: one h1 first, a h2 per block (eleven), h3 inside the cards and p
   assert.ok(!html.includes('class="section quotes"') && !html.includes('class="section bring"') && !html.includes('band--navy"\n  <div class="container problem__inner">'), 'no block of quotes, no "What producing gave me" since 16 Nov, no Problem band since 17 Nov');
 });
 
-test('six buttons: four call buttons to Calendly with the label from the yaml, two outline deposit buttons to Stripe; all with the four tags and their own utm_content, all in a new tab; no TODO tag anywhere', () => {
+test('five buttons: four call buttons to Calendly with the label from the yaml, one outline deposit button to Stripe under the prices; all with the four tags and their own utm_content, all in a new tab; no TODO tag anywhere', () => {
   const r = content.register;
   const d = content.deposit;
   const all = html.match(/<a class="btn[^"]*" href="[^"]+" target="_blank" rel="noopener">[^<]+<\/a>/g) || [];
-  assert.equal(all.length, 6);
-  assert.equal(count(html, /<a class="btn/g), 6);
+  assert.equal(all.length, 5);
+  assert.equal(count(html, /<a class="btn/g), 5);
   const calls = all.filter((button) => !button.includes('btn--outline'));
   const deposits = all.filter((button) => button.includes('btn--outline'));
   assert.equal(calls.length, 4);
-  assert.equal(deposits.length, 2);
+  assert.equal(deposits.length, 1);
   const check = (button, base, place, label) => {
     const expected = registerUrl(base, place);
     assert.ok(button.includes(`href="${esc(expected)}"`), `${place}: ${button}`);
@@ -90,10 +90,11 @@ test('six buttons: four call buttons to Calendly with the label from the yaml, t
   assert.ok(r.url.endsWith('/30min'), 'the link stays the 30-minute meeting');
   assert.ok(d.url.startsWith('https://buy.stripe.com/'), 'the deposit goes to Stripe');
   assert.deepEqual(BUTTON_PLACES, ['topbar', 'hero', 'pricing', 'closing']);
-  assert.deepEqual(DEPOSIT_PLACES, ['pricing', 'closing']);
+  assert.deepEqual(DEPOSIT_PLACES, ['pricing'], 'the deposit button under the prices only since 1 Dec');
   assert.deepEqual(Object.keys(UTM), ['utm_source', 'utm_medium', 'utm_campaign']);
   assert.ok(html.indexOf('class="closing__line"') < html.indexOf('class="closing__cta"'), 'the closing buttons stand under the closing lines');
   assert.ok(!section('hero').includes('btn--outline') && !html.slice(0, html.indexOf('<main>')).includes('btn--outline'), 'no deposit button on the first screen or in the top bar');
+  assert.ok(!html.match(/<section class="closing"[^]*?<\/section>/)[0].includes('btn--outline'), 'no deposit button in the closing band');
   assert.equal(count(html, /tag--todo/g), 0, 'nothing on the page is a TODO');
   const published = render(withMeta({ published: true }));
   assert.ok(!published.includes('tag--todo') && !published.includes('tag--draft'));
@@ -359,6 +360,10 @@ test('Pricing as a table (29 Nov): the cohort line, the heading, the invoices li
   assert.equal(count(pricing, /plans__cell--no/g), no);
   assert.ok(no >= 3 && yes >= 24, 'the dashes show what the cheaper plans leave out');
   assert.ok(p.features.every((f) => f.premium !== false), 'Premium leaves nothing out');
+  const sessions = p.features.filter((f) => /1:1 mentoring session \d/.test(f.name));
+  assert.equal(sessions.length, 4, 'one row per 1:1 session (Julia, 1 Dec)');
+  assert.deepEqual(sessions.map((f) => [f.core, f.plus, f.premium]), [[false, true, true], [false, false, true], [false, false, true], [false, false, true]], 'Plus has the first session, Premium all four');
+  assert.ok(!/after the program, to implement|during the program \(90/.test(html), 'no split into during and after');
   assert.ok(!pricing.includes('tier__') && !pricing.includes('pricing__note') && !/founding member|up to 5 spots|only 2 spots|€995|€795/.test(html), 'the cards with lists, the founding note, the spots and the old prices are gone');
   assert.ok(pricing.indexOf('</table>') < pricing.indexOf('<div class="pricing__actions">') && pricing.includes('<div class="pricing__call">\n        <div class="pricing__cta">'), 'under the table only the call button on the left');
   assert.ok(!/[\u2013\u2014]/.test(pricing), 'the dash of a cell is drawn by CSS, not a dash character');
@@ -418,18 +423,16 @@ test('five quotes, each inside the block its "at" names, in Lora italic with eve
   assert.throws(() => render({ ...content, quotes: [{ ...content.quotes[0], at: 'promise' }] }), /promise/);
 });
 
-test('the deposit: under the tiers the call button, then the lead line, the outline button and its note; in the closing band the outline button with its note beside the call button', () => {
+test('the deposit: under the plans the call button, then the lead line, the outline button and its note; nowhere else since 1 Dec', () => {
   const d = content.deposit;
   const pricing = section('pricing');
-  assert.ok(pricing.indexOf('<ul class="tiers">') < pricing.indexOf('<div class="pricing__actions">'));
+  assert.ok(pricing.indexOf('</table>') < pricing.indexOf('<div class="pricing__actions">'));
   assert.ok(pricing.indexOf('class="pricing__cta"') < pricing.indexOf('<div class="deposit">'));
-  assert.ok(pricing.includes(`<p class="deposit__lead">${esc(d.lead)}</p>\n        <a class="btn btn--outline"`), 'the lead line stands right above the deposit button');
+  assert.ok(pricing.includes(`<p class="deposit__lead">${esc(d.lead)}</p>\n        <a class="btn btn--outline" href="${esc(registerUrl(d.url, 'pricing'))}"`), 'the lead line stands right above the deposit button');
   assert.ok(pricing.includes(`<p class="deposit__note">${esc(d.note)}</p>`));
-  const closing = html.match(/<section class="closing"[^]*?<\/section>/)[0];
-  assert.ok(closing.indexOf('class="closing__cta"') < closing.indexOf('<div class="closing__deposit">'), 'the call button first, the deposit second');
-  assert.ok(closing.includes(`<a class="btn btn--outline" href="${esc(registerUrl(d.url, 'closing'))}" target="_blank" rel="noopener">${esc(d.label)}</a>\n        <p class="deposit__note">${esc(d.note)}</p>`));
-  assert.ok(!closing.includes('deposit__lead'), 'no lead line in the closing band');
-  assert.equal(count(html, /deposit__note/g), 2);
+  assert.equal(count(html, /btn--outline/g), 1);
+  assert.equal(count(html, /deposit__note/g), 1);
+  assert.ok(!html.includes('closing__deposit'));
   assert.ok(!/refund/i.test(html), 'nothing about refunds');
 });
 
@@ -467,12 +470,12 @@ test('Good to know (slide 10): the label, the heading and six questions with the
   assert.ok(html.indexOf('class="section section--deep logistics"') < html.indexOf('class="section faq"') && html.indexOf('class="section faq"') < html.indexOf('class="closing"'), 'between Practical details and the closing band');
 });
 
-test('the closing band (Julia\'s screenshot of 17 Nov): the two large lines of the heading, the smaller line, the gold italic line and the two buttons, nothing else', () => {
+test('the closing band (Julia\'s screenshot of 17 Nov): the two large lines of the heading, the smaller line, the gold italic line and the call button alone, nothing else', () => {
   const closing = html.match(/<section class="closing"[^]*?<\/section>/)[0];
   const c = content.closing;
-  assert.ok(closing.includes(`<h2 id="closing-title" class="closing__title">${esc(c.heading)}<br>${esc(c.heading_more)}</h2>\n    <p class="closing__text">${esc(c.text)}</p>\n    <p class="closing__line">${esc(c.line)}</p>\n    <div class="closing__actions">`));
-  assert.equal(count(closing, /<a class="btn/g), 2);
-  assert.equal(count(closing, /<p\b/g), 3, 'the line, the gold line and the deposit note');
+  assert.ok(closing.includes(`<h2 id="closing-title" class="closing__title">${esc(c.heading)}<br>${esc(c.heading_more)}</h2>\n    <p class="closing__text">${esc(c.text)}</p>\n    <p class="closing__line">${esc(c.line)}</p>\n    <div class="closing__actions">\n      <div class="closing__cta"><a class="btn" href=`));
+  assert.equal(count(closing, /<a class="btn/g), 1);
+  assert.equal(count(closing, /<p\b/g), 2, 'the line and the gold line');
   assert.deepEqual([c.heading, c.heading_more, c.text, c.line], ['In January, everyone thinks about goals.', 'We act on them.', "This time, you won't be alone.", 'Join the founding cohort']);
   assert.ok(!/One year from now/.test(html));
 });

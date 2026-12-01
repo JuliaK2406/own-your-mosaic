@@ -153,7 +153,7 @@ export function heroGroup({ phone = false } = {}) {
 // the page margin (fly), below it in the side zone outside the text column plus 48 px (side).
 export const BORDER_Y = 200;
 export const BAND_VARIANTS = {
-  phone: { width: 24, fly: 24, side: 24, height: 580, tile: 16, gap: 4, minH: 12, maxH: 32 },   // under 480 px
+  phone: { width: 24, fly: 24, side: 24, height: 540, tile: 16, gap: 4, minH: 12, maxH: 32 },   // under 480 px (540 since 1 Dec: the band holds one button and is shorter)
   tablet: { width: 24, fly: 24, side: 24, height: 480, tile: 16, gap: 4, minH: 12, maxH: 32 },  // 480 to 899 px
   narrow: { width: 40, fly: 40, side: 40, height: 480, tile: 24, gap: 6, minH: 16, maxH: 44 },  // 900 to 1279 px
   mid: { width: 212, fly: 80, side: 212, height: 480, tile: 36, gap: 6, minH: 24, maxH: 70 },   // 1280 to 1439 px

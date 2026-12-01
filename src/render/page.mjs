@@ -16,8 +16,9 @@ export const OG_HEIGHT = 627;
 // utm_campaign keeps its first value: it is a filter key in Calendly, not a text of the page.
 export const UTM = { utm_source: 'own-your-mosaic', utm_medium: 'page', utm_campaign: 'pilot-2027' };
 export const BUTTON_PLACES = ['topbar', 'hero', 'pricing', 'closing'];
-// The places of the two deposit buttons (never the first screen or the top bar).
-export const DEPOSIT_PLACES = ['pricing', 'closing'];
+// The place of the deposit button: under the prices only since 1 Dec (Julia's feedback), where
+// the decided see it beside the plans; never the first screen, the top bar or the closing band.
+export const DEPOSIT_PLACES = ['pricing'];
 // The blocks that can take a client's quote (quotes[].at in the yaml). The Roadmap takes none
 // since 16 Nov: its layout follows Julia's slide 8. "bridge" is the band between The shift and
 // the Roadmap, which since 17 Nov holds nothing but a quote (Anna's).
@@ -61,7 +62,7 @@ export function registerButton(ctx, place, { className = '' } = {}) {
 
 // The deposit button: a link to the Stripe payment of the deposit in a new tab, outline style
 // (the call stays the main button), tagged like the call button with the place it stands in
-// (pricing, closing). The label comes from deposit.label; its note is printed by the block.
+// (pricing). The label comes from deposit.label; its note is printed by the block.
 export function depositButton(ctx, place) {
   const d = ctx.content.deposit;
   return `<a class="btn btn--outline" href="${esc(registerUrl(d.url, place))}" target="_blank" rel="noopener">${esc(d.label)}</a>`;
@@ -532,12 +533,11 @@ ${items}
 
 // The closing band: aubergine, as on Julia's screenshot of 17 Nov: the two large lines of the
 // heading (each on a line of its own), the smaller line under them, the gold italic line, then
-// the call button and, next to it, the outline deposit button with its note. Tiles only at the
-// sides, outside the text, and over the upper border onto the block above; the drawings sit in
-// a hidden sprite.
+// the call button alone (the deposit button left the band on 1 Dec). Tiles only at the sides,
+// outside the text, and over the upper border onto the block above; the drawings sit in a
+// hidden sprite.
 function closing(ctx) {
   const c = ctx.content.closing;
-  const d = ctx.content.deposit;
   return `<section class="closing" aria-labelledby="closing-title">
   ${bandSprite()}
   ${bandSvgs()}
@@ -547,10 +547,6 @@ function closing(ctx) {
     <p class="closing__line">${esc(c.line)}</p>
     <div class="closing__actions">
       <div class="closing__cta">${registerButton(ctx, 'closing')}</div>
-      <div class="closing__deposit">
-        ${depositButton(ctx, 'closing')}
-        <p class="deposit__note">${esc(d.note)}</p>
-      </div>
     </div>
   </div>
 </section>`;
